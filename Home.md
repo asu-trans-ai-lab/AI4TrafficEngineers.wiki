@@ -235,4 +235,80 @@ Define conditions for a win:
 - Balances current state and strategic future implications.
 - Can be expanded with more sophisticated strategies and predictive elements.
 
+# Grid-Based Optimization Model for Autonomous Vehicle Navigation
+
+## Grid Setup
+1. **Grid Representation**: Use an \( N \times M \) grid, each cell representing a potential position.
+2. **Start and Destination**: Define specific cells for starting point and destination.
+3. **Obstacles and Traffic**: Some cells are static obstacles (e.g., buildings) or dynamic obstacles (e.g., other vehicles).
+
+## Reinforcement Learning Model
+1. **Agent**: The autonomous vehicle.
+2. **State Space (S)**: Represents the vehicle's position and grid conditions.
+3. **Action Space (A)**: Includes moving up, down, left, right, or staying still.
+4. **Reward Function (R)**: 
+   - Positive for moving closer to the destination.
+   - Negative for collisions or moving away from the destination.
+   - Large positive for reaching the destination.
+   - Adjustments for fuel efficiency, speed, etc.
+
+## Learning and Optimization
+1. **Policy (π)**: Strategy for choosing actions based on the current state.
+2. **Learning Goal**: Maximize cumulative reward, signifying efficient and safe routes.
+3. **Training**: Use journey episodes for training the policy under various conditions.
+
+## Advanced Features (Optional)
+1. **Dynamic Environment**: Include changing traffic and weather conditions.
+2. **Multi-Agent Learning**: For scenarios with multiple autonomous vehicles.
+3. **Real-time Adaptation**: Online learning for adapting to unforeseen situations.
+
+## Implementation Considerations
+- **Simulation Environment**: Train and test in a simulated environment before real-world application.
+- **Safety Constraints**: Prioritize safety in the learning process.
+- **Scalability**: Ensure the model is scalable to more complex scenarios.
+
+## Example Scenario
+- The AV starts at the bottom left of a 10x10 grid, aiming for the top right corner.
+- It encounters static obstacles (parked cars) and dynamic obstacles (moving vehicles).
+- The AV learns over time the most efficient paths and obstacle avoidance strategies.
+
+This model provides a foundational understanding of applying RL to autonomous driving, highlighting the structure and challenges of real-world navigation for autonomous vehicles.
+
+
+# Homework Questions on Autonomous Vehicle Grid-Based Optimization Model
+
+## Question 1: Constraint Understanding
+List and explain the significance of each of the following constraints in the context of autonomous vehicle navigation on a grid:
+1. **Vehicle Movement**
+2. **Obstacle Avoidance**
+3. **Boundary Conditions**
+4. **Single Position**
+5. **Destination Reach**
+6. **Obstacle Movement**
+
+## Question 2: Practical Application
+Given a 5x5 grid with the following setup:
+- Start Position: (1,1)
+- Destination: (5,5)
+- Obstacle: Initially at (3,3) and moves one cell to the right each turn
+- Maximum Turns: 10
+
+**Task**: Demonstrate how the "Vehicle Movement" and "Obstacle Avoidance" constraints will guide the autonomous vehicle's decisions for the first three turns. Use diagrams, tables, or written explanations.
+
+## Question 3: Boundary Conditions
+Explain how the "Boundary Conditions" constraint impacts the vehicle's path planning. Provide an example scenario where this constraint plays a critical role.
+
+## Question 4: Single Position Constraint
+Discuss the importance of the "Single Position" constraint in ensuring realistic and safe navigation. What might happen if this constraint were not properly enforced?
+
+## Question 5: Destination Reach and Obstacle Movement
+Describe a scenario where reaching the destination becomes challenging due to the "Obstacle Movement" constraint. How should the autonomous vehicle adapt its strategy in such a scenario?
+
+## Question 6: Real-World Application
+Consider real-world factors like changing traffic conditions, pedestrian crossings, and varying speeds. Discuss how these factors could be incorporated into the existing model and what additional constraints might be needed.
+
+### Instructions
+- Provide clear and concise answers to each question.
+- For Question 2, you may use diagrams, tables, or written explanations to illustrate the vehicle's movement and decision-making process.
+- Ensure that your answers reflect an understanding of how each constraint influences the autonomous vehicle's navigation strategy.
 
