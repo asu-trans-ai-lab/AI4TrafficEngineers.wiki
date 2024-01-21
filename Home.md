@@ -103,3 +103,136 @@ Define conditions for a win:
 - This is a basic theoretical formulation and can be complex in practice.
 - Tic-Tac-Toe is typically solved with simpler algorithmic approaches.
 
+
+# Advanced Integer Programming Formulation for Tic-Tac-Toe
+
+## Variables
+- `x_ij`: Binary variable, 1 if player X marks cell (i, j), 0 otherwise.
+- `o_ij`: Binary variable, 1 if player O marks cell (i, j), 0 otherwise.
+- `t_k`: Turn variable, 1 if the k-th turn is being played, 0 otherwise.
+
+## Objective Function
+- **Minimize Number of Moves to Win**: For one player (e.g., X), while preventing the other player (O) from winning in fewer moves.
+- **Maximize Board Control**: Assign utility values to cells and maximize the total utility for a player.
+
+## Constraints
+### 1. Unique Mark per Cell
+- `x_ij + o_ij ≤ 1` for all i, j. Ensures no cell is marked by both players.
+
+### 2. Turn Constraints
+- Ensure only one cell is marked per turn and turns alternate between players.
+
+### 3. Winning Conditions
+- Define for all winning conditions (rows, columns, diagonals) for both players.
+- E.g., X wins in first row: `x_11 + x_12 + x_13 = 3` and `t_k = 1` for some k.
+
+### 4. Game Progression
+- Prevent marking already marked cells.
+- End game when winning or board is full.
+
+### 5. Symmetry Breaking
+- Add constraints to reduce symmetrical solutions.
+
+## Advanced Strategies
+- **Look-ahead Strategies**: Model potential future moves and opponent responses.
+- **Risk Assessment**: Assign risk values to board states for defensive play.
+
+## Modeling Dynamic Gameplay
+- Demonstrates the complexity of modeling dynamic gameplay in a static framework.
+- Might incorporate game theory for a more dynamic approach.
+
+## Conclusion for Graduate Level Understanding
+- This formulation incorporates strategic depth and game dynamics.
+- It's an academic exercise that offers insights into decision-making and strategy modeling.
+
+# Time-Indexed Integer Programming Formulation for Tic-Tac-Toe
+
+## Variables with Time Index
+- `x_ijt`: Binary variable, 1 if player X marks cell (i, j) at time t, 0 otherwise.
+- `o_ijt`: Binary variable, 1 if player O marks cell (i, j) at time t, 0 otherwise.
+  - Time index t ranges from 1 to 9.
+
+## Objective Function
+- **Maximize the Probability of Winning**: Choose a move at time t to maximize winning chances in subsequent turns.
+
+## Constraints
+### 1. Cell State at Time t
+- Ensure a cell is marked only once up to time t: `∑_(k=1)^(t') (x_ijk + o_ijk) ≤ 1` for all i, j, t'.
+
+### 2. Marking Consistency
+- Once a cell is marked, it remains marked in all subsequent times.
+
+### 3. Turn Order
+- Model the sequence of X and O turns.
+
+### 4. Winning Conditions by Time t
+- Define winning conditions for each player up to time t.
+
+### 5. Board Evolution
+- Model how the board state at time t depends on previous states.
+
+## Advanced Strategies
+- **Predictive Modeling**: Evaluate potential future board states based on moves at time t.
+
+## Example Constraint for Consistency
+- If `x_ij1 = 1`, then `x_ijt = 1` for all t > 1.
+
+## Note
+- This is a complex formulation requiring deep optimization and game theory knowledge.
+- It allows dynamic decision-making based on both current and future game states.
+
+# Time-Indexed Integer Programming Example for Tic-Tac-Toe
+
+## Scenario
+- Turn: 5th (t = 5)
+- Board at t-1 (4th turn):
+
+1 X - O
+2 O X -
+3 - - -
+
+- 'X' and 'O' indicate player's marks.
+- '-' indicates an unmarked cell.
+
+## Goal
+- Player X seeks an optimal move at t = 5 to maximize winning chances.
+
+## Model Representation
+
+### Variables (at t = 5)
+- `x_ij5`: If cell (i, j) will be marked by X on turn 5.
+- `o_ij4`: Status of O's marks up to turn 4.
+
+### Current State (up to t-1 = 4)
+- Known board values: `x_11 = x_22 = o_13 = o_21 = 1`, others 0.
+
+### Objective Function (at t = 5)
+- Maximize X's chances of winning.
+
+### Constraints
+1. **Cell State (up to t = 5)**: 
+ - Ensure each cell is marked only once.
+2. **Marking Consistency**: 
+ - Marks made in earlier turns remain.
+3. **Winning Conditions**:
+ - Identify potential winning lines for X.
+
+## Decision Making (at t = 5)
+- Analyze the board for the best move:
+1. **Offensive Strategy**: Mark a cell to set up a win.
+2. **Defensive Strategy**: Block O from winning.
+
+## Optimization Solution
+- The model evaluates outcomes for marking each available cell.
+- Yields optimal cell for X to mark at t = 5.
+
+### Example Solution
+- Model suggests marking cell (3,3).
+- Blocks O's win and sets up potential win for X.
+
+## Conclusion for Graduate Students
+- Demonstrates dynamic decision-making using integer programming.
+- Balances current state and strategic future implications.
+- Can be expanded with more sophisticated strategies and predictive elements.
+
+
